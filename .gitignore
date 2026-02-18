@@ -10,3 +10,11 @@ node_modules/
 
 # Abaikan file konfigurasi pengguna lokal
 .env
+
+# Abaikan file sistem operasi/editor
+.DS_Store
+Thumbs.db
+.idea/
+
+# Abaikan artefak lokal database
+back-end/db/.sql.zip

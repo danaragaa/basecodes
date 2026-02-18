@@ -54,8 +54,24 @@ CREATE TABLE IF NOT EXISTS `login_admin` (
 -- Dumping structure for table basecodes.materi_css
 CREATE TABLE IF NOT EXISTS `materi_css` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `judul` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `materi` varchar(10000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `h2` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `h3` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
+  `descript` varchar(10000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Data exporting was unselected.
+
+-- Dumping structure for table basecodes.materi_css_tambahan
+CREATE TABLE IF NOT EXISTS `materi_css_tambahan` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `list1` varchar(255) DEFAULT NULL,
+  `list2` varchar(255) DEFAULT NULL,
+  `list3` varchar(255) DEFAULT NULL,
+  `list4` varchar(255) DEFAULT NULL,
+  `list5` varchar(255) DEFAULT NULL,
+  `list6` varchar(255) DEFAULT NULL,
+  `code` text,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -64,8 +80,8 @@ CREATE TABLE IF NOT EXISTS `materi_css` (
 -- Dumping structure for table basecodes.materi_html
 CREATE TABLE IF NOT EXISTS `materi_html` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `judul` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `materi` varchar(10000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `h2` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `descript` varchar(10000) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -74,8 +90,9 @@ CREATE TABLE IF NOT EXISTS `materi_html` (
 -- Dumping structure for table basecodes.materi_mysql
 CREATE TABLE IF NOT EXISTS `materi_mysql` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `judul` varchar(100) NOT NULL,
-  `materi` varchar(1000) NOT NULL,
+  `h2` varchar(100) NOT NULL,
+  `list` varchar(1000) DEFAULT NULL,
+  `descript` varchar(1000) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -84,8 +101,10 @@ CREATE TABLE IF NOT EXISTS `materi_mysql` (
 -- Dumping structure for table basecodes.materi_php
 CREATE TABLE IF NOT EXISTS `materi_php` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `judul` varchar(100) NOT NULL,
-  `materi` varchar(1000) DEFAULT NULL,
+  `h2` varchar(100) NOT NULL,
+  `h3` varchar(100) DEFAULT NULL,
+  `descript` varchar(1000) DEFAULT NULL,
+  `code` text,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 

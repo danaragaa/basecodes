@@ -6,7 +6,7 @@ if (isset($_POST["save"])) {
     $list = mysqli_real_escape_string($conn, $_POST["list"]);
     $descript = mysqli_real_escape_string($conn, $_POST["descript"]);
 
-    $sql = "INSERT INTO materi_mysql (h2, list, descript) VALUES ('$h2','$list , '$descript')";
+    $sql = "INSERT INTO materi_mysql (h2, list, descript) VALUES ('$h2', '$list', '$descript')";
     $result = mysqli_query($conn, $sql);
 
     if (!$result) {

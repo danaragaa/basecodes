@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["update"])) {
         $h3 = mysqli_real_escape_string($conn, $_POST["h3"]);
         $descript = mysqli_real_escape_string($conn, $_POST["descript"]);
 
-        $sql = "UPDATE materi_html SET h2='$h2', h3='$h3', descript='$descript' WHERE id='$id'";
+        $sql = "UPDATE materi_css SET h2='$h2', h3='$h3', descript='$descript' WHERE id='$id'";
         if (mysqli_query($conn, $sql)) {
             $updateMessage = "Data updated successfully.";
         } else {

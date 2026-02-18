@@ -117,7 +117,7 @@ $row10 = mysqli_fetch_assoc($result);
 
     <!-- Section: Image -->
     <section class="mb-12">
-        <h2 class="text-3xl font-bold mb-4"<?php echo $row7["h2"]; ?></h2>
+        <h2 class="text-3xl font-bold mb-4"><?php echo $row7["h2"]; ?></h2>
         <p class="text-lg"><?php echo $row7["descript"]; ?></p>
     </section>
 

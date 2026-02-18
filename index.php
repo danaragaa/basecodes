@@ -60,7 +60,7 @@
 								<a class="block py-3 lg:py-7 px-6 border-b-2 border-transparent" href="#contact">Contact</a>
 							</li>
 							<li class="relative hover:text-black">
-								<a class="block py-3 lg:py-7 px-6 border-b-2 border-transparent" href="../../back-end/admin/CRUD-Index/login.php">Log In Admin</a>
+								<a class="block py-3 lg:py-7 px-6 border-b-2 border-transparent" href="./back-end/admin/CRUD-Index/login.php">Log In Admin</a>
 							</li>
 						</ul>
 					</div>
@@ -84,10 +84,23 @@
 
 	$sql = "SELECT h1, descript FROM index_web";
 	$result = mysqli_query($conn, $sql);
+	$row = [
+		"h1" => "Belajar Dasar Website",
+		"descript" => "Mulai dari HTML, CSS, PHP, dan MySQL untuk pemula."
+	];
 
-	if ($result) {
-		if (mysqli_num_rows($result) > 0) {
-			$row = mysqli_fetch_assoc($result);
+	if ($result && mysqli_num_rows($result) > 0) {
+		$dbRow = mysqli_fetch_assoc($result);
+		if (!empty($dbRow["h1"])) {
+			$row["h1"] = $dbRow["h1"];
+		}
+		if (!empty($dbRow["descript"])) {
+			$row["descript"] = $dbRow["descript"];
+		}
+	}
+
+	// Tutup koneksi database
+	mysqli_close($conn);
 	?>
 
 			<main id="content">
@@ -123,18 +136,6 @@
 						</div>
 					</div>
 				</div><!-- end Hero -->
-
-		<?php
-		} else {
-			echo "";
-		}
-	} else {
-		echo "Error in query: " . mysqli_error($conn);
-	}
-
-	// Tutup koneksi database
-	mysqli_close($conn);
-		?>
 
 		<!-- start learning -->
 		<div id="pembelajaran" class="section relative pt-20 pb-8 md:pt-16 md:pb-0 bg-white">
@@ -205,7 +206,7 @@
 		</div><!-- End Service -->
 
 		<!-- contact start -->
-		<div id="contact" class="section relative pb-20 bg-white">
+		<div id="contact" class="section relative pt-12 md:pt-16 pb-20 md:pb-24 bg-white">
 			<div class="container xl:max-w-6xl mx-auto px-4">
 				<div class="flex flex-wrap flex-row -mx-4 justify-center">
 					<div class="max-w-ful px-4 w-full lg:w-8/12">
@@ -222,27 +223,27 @@
 							</header><!-- end section header -->
 
 							<!-- contact form -->
-							<form action="../../back-end/admin/CRUD-Index/save_contact.php" method="post">
+							<form action="./back-end/admin/CRUD-Index/save_contact.php" method="post">
 								<div class="flex flex-wrap flex-row -mx-4">
 									<div class="flex-shrink w-full max-w-full md:w-1/2 px-4 mb-6">
 										<label class="inline-block mb-2" for="name">Your Name</label>
-										<input type="text" name="nama" class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border-b border-gray-100 overflow-x-auto focus:outline-none focus:border-gray-400 focus:ring-0 dark:text-gray-400 dark:bg-gray-700 dark:border-gray-700 dark:focus:border-gray-600" id="name">
+										<input type="text" name="nama" class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border border-gray-300 overflow-x-auto focus:outline-none focus:border-black focus:ring-0" id="name">
 										<div class="validate"></div>
 									</div>
 									<div class="flex-shrink w-full max-w-full md:w-1/2 px-4 mb-6">
 										<label class="inline-block mb-2" for="email">Your Email</label>
-										<input type="email" class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border-b border-gray-100 overflow-x-auto focus:outline-none focus:border-gray-400 focus:ring-0 dark:text-gray-400 dark:bg-gray-700 dark:border-gray-700 dark:focus:border-gray-600" name="email" id="email">
+										<input type="email" class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border border-gray-300 overflow-x-auto focus:outline-none focus:border-black focus:ring-0" name="email" id="email">
 										<div class="validate"></div>
 									</div>
 								</div>
 								<div class="mb-6">
 									<label class="inline-block mb-2" for="subject">Subject</label>
-									<input type="text" class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border-b border-gray-100 overflow-x-auto focus:outline-none focus:border-gray-400 focus:ring-0 dark:text-gray-400 dark:bg-gray-700 dark:border-gray-700 dark:focus:border-gray-600" name="subj" id="subject">
+									<input type="text" class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border border-gray-300 overflow-x-auto focus:outline-none focus:border-black focus:ring-0" name="subj" id="subject">
 									<div class="validate"></div>
 								</div>
 								<div class="mb-6">
 									<label class="inline-block mb-2" for="messages">Message</label>
-									<textarea class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border-b border-gray-100 overflow-x-auto focus:outline-none focus:border-gray-400 focus:ring-0 dark:text-gray-400 dark:bg-gray-700 dark:border-gray-700 dark:focus:border-gray-600" name="pesan" rows="10" id="messages"></textarea>
+									<textarea class="w-full leading-5 relative py-3 px-5 rounded text-gray-800 bg-white border border-gray-300 overflow-x-auto focus:outline-none focus:border-black focus:ring-0" name="pesan" rows="10" id="messages"></textarea>
 									<div class="validate"></div>
 								</div>
 								<div class="text-center mb-6">
@@ -252,6 +253,7 @@
 											<polyline points="112 160 256 272 400 160" style="fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:32px" />
 										</svg>
 										Send message
+									</button>
 								</div>
 							</form><!-- end contact form -->
 						</div>
@@ -289,6 +291,7 @@
 									<li class="inline-block">
 										<a target="_blank" class="hover:text-gray-800 ml-0 text-3xl" rel="noopener noreferrer" href="https://youtube.com/@dnrazzl" title="Youtube">
 											<i class="fa-brands fa-youtube"></i>
+										</a>
 									</li>
 									<!--instagram-->
 									<li class="inline-block">
@@ -320,14 +323,14 @@
 			</a>
 
 			<!--Vendor js-->
-			<script src="src/vendors/glightbox/dist/js/glightbox.min.js"></script>
-			<script src="src/vendors/@splidejs/splide/dist/js/splide.min.js"></script>
-			<script src="src/vendors/typed.js/lib/typed.min.js"></script>
-			<script src="src/vendors/wow.js/dist/wow.min.js"></script>
-			<script src="src/vendors/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
+			<script src="./front-end/src/src/vendors/glightbox/dist/js/glightbox.min.js"></script>
+			<script src="./front-end/src/src/vendors/@splidejs/splide/dist/js/splide.min.js"></script>
+			<script src="./front-end/src/src/vendors/typed.js/lib/typed.min.js"></script>
+			<script src="./front-end/src/src/vendors/wow.js/dist/wow.min.js"></script>
+			<script src="./front-end/src/src/vendors/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
 
 			<!-- Start development js -->
-			<script src="src/js/theme.js"></script>
+			<script src="./front-end/src/src/js/theme.js"></script>
 			<!-- End development js -->
 
 			<!-- Production js -->

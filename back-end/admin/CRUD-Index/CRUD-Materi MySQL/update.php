@@ -13,13 +13,13 @@ $updateMessage = "";
 
 // Penanganan pembaruan data
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["update"])) {
-    if (isset($_POST["id"], $_POST["h2"], $_POST["descript"])) {
+    if (isset($_POST["id"], $_POST["h2"], $_POST["list"], $_POST["descript"])) {
         $id = mysqli_real_escape_string($conn, $_POST["id"]);
         $h2 = mysqli_real_escape_string($conn, $_POST["h2"]);
         $list = mysqli_real_escape_string($conn, $_POST["list"]);
         $descript = mysqli_real_escape_string($conn, $_POST["descript"]);
 
-        $sql = "UPDATE materi_html SET h2='$h2',list='$list' , descript='$descript' WHERE id='$id'";
+        $sql = "UPDATE materi_mysql SET h2='$h2', list='$list', descript='$descript' WHERE id='$id'";
         if (mysqli_query($conn, $sql)) {
             $updateMessage = "Data updated successfully.";
         } else {
@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["update"])) {
 // Periksa apakah parameter id ada dalam URL
 if(isset($_GET['id'])) {
     $id = $_GET['id'];
-    $sql = "SELECT * FROM materi_html WHERE id='$id'";
+    $sql = "SELECT * FROM materi_mysql WHERE id='$id'";
     $result = mysqli_query($conn, $sql);
 
     if(mysqli_num_rows($result) > 0) {

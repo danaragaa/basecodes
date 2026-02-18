@@ -7,7 +7,7 @@ if (isset($_POST["save"])) {
     $descript = mysqli_real_escape_string($conn, $_POST["descript"]);
     $code = mysqli_real_escape_string($conn, $_POST["code"]);
 
-    $sql = "INSERT INTO materi_php (h2, h3, descript, code) VALUES ('$h2','$h3 , '$descript', '$code')";
+    $sql = "INSERT INTO materi_php (h2, h3, descript, code) VALUES ('$h2', '$h3', '$descript', '$code')";
     $result = mysqli_query($conn, $sql);
 
     if (!$result) {

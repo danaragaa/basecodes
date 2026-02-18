@@ -25,8 +25,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["update"])) {
         $list6 = mysqli_real_escape_string($conn, $_POST["list6"]);
         $code = mysqli_real_escape_string($conn, $_POST["code"]);
 
-        $sql = "UPDATE materi_html SET list1='$list1', list2='$list2', list3='$list3' 
-          list4='$list4', list5='$list5', list6='$list6', code='$code' WHERE id='$id'";
+                $sql = "UPDATE materi_css_tambahan SET list1='$list1', list2='$list2', list3='$list3', 
+                    list4='$list4', list5='$list5', list6='$list6', code='$code' WHERE id='$id'";
         if (mysqli_query($conn, $sql)) {
             $updateMessage = "Data updated successfully.";
         } else {

@@ -1,5 +1,5 @@
 <?php
-include "./config.php";
+include "../config.php";
 
 if (isset($_POST["save"])) {
     $h2 = mysqli_real_escape_string($conn, $_POST["h2"]);
